@@ -1,0 +1,57 @@
+.library__header {
+  margin-bottom: 20px;
+}
+
+.library__header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, var(--accent-3), var(--accent-1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.library__tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 0;
+}
+
+.library__tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  font-family: inherit;
+  margin-bottom: -1px;
+}
+
+.library__tab:hover {
+  color: var(--text-secondary);
+}
+
+.library__tab--active {
+  color: var(--accent-1);
+  border-bottom-color: var(--accent-1);
+  font-weight: 600;
+}
+
+.library__tab-count {
+  padding: 1px 8px;
+  border-radius: 100px;
+  background: var(--bg-glass);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}

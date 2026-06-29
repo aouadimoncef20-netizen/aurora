@@ -1,0 +1,48 @@
+.sk-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sk-card__thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.sk-card__body {
+  display: flex;
+  gap: 10px;
+  padding: 10px 4px;
+}
+
+.sk-card__av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.sk-card__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.sk-card__line {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+
+.sk-pulse {
+  animation: sk-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sk-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
