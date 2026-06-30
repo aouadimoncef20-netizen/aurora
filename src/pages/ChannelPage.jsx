@@ -1,10 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import VideoCard from '../components/VideoCard';
 import { useApp } from '../context/AppContext';
 import { videos, trendingVideos } from '../data/videos';
 import './ChannelPage.css';
 
 const ChannelPage = ({ channelId }) => {
+  const { t } = useTranslation();
   const { isSubscribed, toggleSubscribe, playVideo, addToast } = useApp();
 
   const allVideos = [...videos, ...trendingVideos];
@@ -16,7 +18,7 @@ const ChannelPage = ({ channelId }) => {
 
   const handleSub = () => {
     toggleSubscribe(channelId);
-    addToast(subbed ? 'Unsubscribed' : `Subscribed to ${target.channel}`, 'success');
+    addToast(subbed ? t('errors.unsubscribed') : t('errors.subscribed_to', { channel: target.channel }), 'success');
   };
 
   return (
@@ -41,12 +43,12 @@ const ChannelPage = ({ channelId }) => {
             )}
           </h1>
           <p className="channel__meta">
-            {channelVideos.length} videos · {target.views} views
+            {channelVideos.length} videos · {target.views} {t('video.views')}
           </p>
           <p className="channel__desc">{target.description?.slice(0, 100)}...</p>
         </div>
         <button className={`channel__sub ${subbed ? 'channel__sub--active' : ''}`} onClick={handleSub}>
-          {subbed ? 'Subscribed' : 'Subscribe'}
+          {subbed ? t('video.subscribed') : t('video.subscribe')}
         </button>
       </div>
 

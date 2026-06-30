@@ -1,0 +1,170 @@
+/* RTL Overrides */
+.rtl .sidebar {
+  right: 0;
+  left: auto;
+  border-right: none;
+  border-left: 1px solid var(--border-glass);
+}
+
+.rtl .app__main {
+  margin-left: 0;
+  margin-right: 240px;
+}
+
+.rtl .player__back svg {
+  transform: rotate(180deg);
+}
+
+.rtl .player__controls-left {
+  flex-direction: row-reverse;
+}
+
+.rtl .player__controls-right {
+  flex-direction: row-reverse;
+}
+
+.rtl .hero__gradient {
+  background: linear-gradient(270deg, transparent 50%, var(--bg-secondary) 100%);
+}
+
+.rtl .hero__dots {
+  right: auto;
+  left: 24px;
+}
+
+.rtl .header__logo-text {
+  direction: ltr;
+}
+
+/* Progress bar RTL fix */
+.rtl .player__progress-fill {
+  transform-origin: right center;
+}
+
+.rtl .player__progress-thumb {
+  transform: translateX(50%);
+}
+
+/* Search results dropdown RTL */
+.rtl .header__dropdown {
+  text-align: right;
+}
+
+.rtl .header__dropdown-thumb {
+  order: 1;
+}
+
+.rtl .header__dropdown-info {
+  order: 0;
+  text-align: right;
+}
+
+/* Player related videos RTL */
+.rtl .player__related-item {
+  flex-direction: row-reverse;
+}
+
+.rtl .player__related-thumb {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.rtl .player__related-info {
+  text-align: right;
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+/* Sidebar nav items RTL */
+.rtl .sidebar__item {
+  flex-direction: row-reverse;
+}
+
+.rtl .sidebar__item svg {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+/* Channel info in player RTL */
+.rtl .player__channel {
+  flex-direction: row-reverse;
+}
+
+.rtl .player__channel-avatar {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+.rtl .player__channel-info {
+  text-align: right;
+}
+
+/* Player buttons RTL */
+.rtl .player__buttons {
+  flex-direction: row-reverse;
+}
+
+/* Hero section RTL */
+.rtl .hero__info {
+  text-align: right;
+}
+
+.rtl .hero__meta {
+  flex-direction: row-reverse;
+}
+
+/* Profile card RTL */
+.rtl .profile__card {
+  flex-direction: row-reverse;
+}
+
+.rtl .profile__info {
+  text-align: right;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.rtl .profile__avatar {
+  margin-right: 0;
+  margin-left: 24px;
+}
+
+/* Library tabs RTL */
+.rtl .library__tabs {
+  flex-direction: row-reverse;
+}
+
+.rtl .library__header {
+  text-align: right;
+}
+
+/* Header RTL adjustments */
+.rtl .header__left {
+  flex-direction: row-reverse;
+}
+
+.rtl .header__right {
+  flex-direction: row-reverse;
+}
+
+/* Bottom nav RTL */
+.rtl .bottom-nav__item svg {
+  margin-right: 0;
+  margin-left: 6px;
+}
+
+@media (max-width: 768px) {
+  .rtl .app__main {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .rtl .sidebar {
+    right: -280px;
+    left: auto;
+  }
+
+  .rtl .sidebar--open {
+    right: 0;
+  }
+}

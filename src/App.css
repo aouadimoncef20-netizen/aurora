@@ -130,6 +130,6 @@
 }
 
 @media (max-width: 768px) {
-  .app__main { margin-left: 0; }
+  .app__main { margin-left: 0; margin-bottom: var(--bottom-nav-height); }
   .page { padding: 12px 12px 24px; }
 }

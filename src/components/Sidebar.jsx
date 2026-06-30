@@ -1,35 +1,40 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useApp } from '../context/AppContext';
 import './Sidebar.css';
 
-const sections = [
+const getSections = (t) => [
   {
     key: 'main',
     items: [
-      { icon: 'home', label: 'Home', id: 'home' },
-      { icon: 'explore', label: 'Explore', id: 'explore' },
-      { icon: 'shorts', label: 'Shorts', id: 'shorts' },
-      { icon: 'subscriptions', label: 'Subscriptions', id: 'subscriptions' },
+      { icon: 'home', label: t('navigation.home'), to: '/' },
+      { icon: 'explore', label: t('navigation.explore'), to: '/explore' },
+      { icon: 'shorts', label: t('navigation.shorts'), to: '/shorts' },
+      { icon: 'subscriptions', label: t('navigation.subscriptions'), to: '/subscriptions' },
     ],
   },
   {
     key: 'library',
     items: [
-      { icon: 'library', label: 'Library', id: 'library' },
-      { icon: 'history', label: 'History', id: 'history' },
-      { icon: 'liked', label: 'Liked Videos', id: 'liked' },
-      { icon: 'saved', label: 'Saved', id: 'saved' },
+      { icon: 'library', label: t('navigation.library'), to: '/library' },
+      { icon: 'history', label: t('navigation.history'), to: '/library/history' },
+      { icon: 'liked', label: t('navigation.liked_videos'), to: '/library/liked' },
+      { icon: 'saved', label: t('navigation.saved'), to: '/library/saved' },
     ],
   },
   {
     key: 'more',
     items: [
-      { icon: 'trending', label: 'Trending', id: 'trending' },
-      { icon: 'music', label: 'Music', id: 'music' },
-      { icon: 'gaming', label: 'Gaming', id: 'gaming' },
-      { icon: 'news', label: 'News', id: 'news' },
-      { icon: 'sports', label: 'Sports', id: 'sports' },
-      { icon: 'profile', label: 'Profile', id: 'profile' },
+      { icon: 'dashboard', label: t('navigation.dashboard'), to: '/dashboard' },
+      { icon: 'upload', label: t('navigation.upload'), to: '/upload' },
+      { icon: 'trending', label: t('navigation.trending'), to: '/trending' },
+      { icon: 'music', label: t('navigation.music'), to: '/music' },
+      { icon: 'gaming', label: t('navigation.gaming'), to: '/gaming' },
+      { icon: 'news', label: t('navigation.news'), to: '/news' },
+      { icon: 'sports', label: t('navigation.sports'), to: '/sports' },
+      { icon: 'settings', label: t('navigation.settings'), to: '/settings' },
+      { icon: 'profile', label: t('navigation.profile'), to: '/profile' },
     ],
   },
 ];
@@ -49,38 +54,63 @@ const icons = {
   news: 'M11 19h2v-6h-2v6zm0-8h2V5h-2v6zm-1 8H8v-6h2v6zm0-8H8V5h2v6zm5 8h-2v-6h2v6zm0-8h-2V5h2v6zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z',
   sports: 'M21 6h-2v2h-2V6h-2V4h2V2h2v2h2v2zm-10 3c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 4c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z',
   profile: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  settings: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',
+  upload: 'M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z',
+  dashboard: 'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z',
 };
 
 const Sidebar = () => {
-  const { currentPage, navigate, sidebarOpen, closeSidebar } = useApp();
+  const { t } = useTranslation();
+  const { sidebarOpen, closeSidebar } = useApp();
+  const sections = getSections(t);
 
   return (
     <>
-      {sidebarOpen && <div className="sidebar__overlay" onClick={closeSidebar} />}
-      <aside className={`sidebar ${sidebarOpen ? 'sidebar--open' : ''}`}>
-        <div className="sidebar__inner">
+      {sidebarOpen && (
+        <div
+          className="sidebar__overlay"
+          onClick={closeSidebar}
+          aria-hidden="true"
+          role="presentation"
+        />
+      )}
+      <aside
+        className={`sidebar ${sidebarOpen ? 'sidebar--open' : ''}`}
+        aria-label={t('accessibility.main_nav_sidebar')}
+      >
+        <nav className="sidebar__inner" aria-label={t('accessibility.sidebar_sections')}>
           {sections.map((section, idx) => (
             <div key={section.key}>
-              {idx > 0 && <div className="sidebar__divider" />}
-              {section.items.map((item) => {
-                const active = currentPage === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    className={`sidebar__item ${active ? 'sidebar__item--active' : ''}`}
-                    onClick={() => navigate(item.id)}
+              {idx > 0 && <hr className="sidebar__divider" aria-hidden="true" />}
+              {section.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    `sidebar__item ${isActive ? 'sidebar__item--active' : ''}`
+                  }
+                  onClick={closeSidebar}
+                  aria-label={item.label}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="currentColor"
+                    aria-hidden="true"
                   >
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill={active ? 'var(--accent-1)' : 'currentColor'}>
-                      <path d={icons[item.icon]} />
-                    </svg>
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
+                    <path d={icons[item.icon]} />
+                  </svg>
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
             </div>
           ))}
+        </nav>
+        <div className="sidebar__footer">
+          <span>© 2026 Aurora</span>
         </div>
-        <div className="sidebar__footer">© 2026 Aurora</div>
       </aside>
     </>
   );

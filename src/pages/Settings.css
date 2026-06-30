@@ -1,0 +1,17 @@
+/* Settings page */
+.settings-page { max-width: 700px; }
+.settings-section {
+  padding: 20px 24px; border-radius: var(--radius-md);
+  background: var(--bg-card); border: 1px solid var(--border-glass);
+  margin-bottom: 16px;
+}
+.settings-section h2 {
+  font-size: 16px; font-weight: 700; margin: 0 0 4px; color: var(--text-primary);
+}
+.settings-section p {
+  font-size: 13px; color: var(--text-secondary); margin: 0 0 14px;
+}
+.settings-about { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.6; }
+.settings-footer {
+  display: flex; gap: 12px; font-size: 12px; color: var(--text-tertiary);
+}

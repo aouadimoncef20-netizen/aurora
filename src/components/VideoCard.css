@@ -1,10 +1,13 @@
 .video-card {
+  display: block;
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s ease;
   background: var(--bg-card);
   border: 1px solid transparent;
+  text-decoration: none;
+  color: inherit;
 }
 
 .video-card:hover {
