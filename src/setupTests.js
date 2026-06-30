@@ -21,9 +21,3 @@ class MockIntersectionObserver {
   constructor() { this.observe = () => {}; this.unobserve = () => {}; this.disconnect = () => {}; }
 }
 Object.defineProperty(window, 'IntersectionObserver', { writable: true, value: MockIntersectionObserver });
-
-// Fix react-router-dom v7 resolution for Jest
-jest.mock('react-router-dom', () => {
-  const actual = jest.requireActual('react-router-dom');
-  return actual;
-});

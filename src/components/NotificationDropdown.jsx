@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSupabase } from '../context/SupabaseContext';
 import './NotificationDropdown.css';
 
 const sampleNotifications = [
@@ -17,7 +16,6 @@ const typeIcons = {
 
 const NotificationDropdown = ({ onClose }) => {
   const { t } = useTranslation();
-  const { user } = useSupabase();
   const [notifications, setNotifications] = useState(sampleNotifications);
   const ref = useRef(null);
 

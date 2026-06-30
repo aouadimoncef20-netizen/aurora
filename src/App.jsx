@@ -44,7 +44,6 @@ const pathToPage = {
 
 // Route components
 function HomeRoute() {
-  const { searchQuery } = useApp();
   return <Home videos={allVideos} />;
 }
 

@@ -11,7 +11,7 @@ const PLAYBACK_SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const VideoPlayer = ({ video, relatedVideos }) => {
   const { t } = useTranslation();
   const {
-    goBack, playVideo, navigateToChannel,
+    playVideo, navigateToChannel,
     isLiked, toggleLike, isSaved, toggleSave,
     isSubscribed, toggleSubscribe, addToast,
   } = useApp();
@@ -124,7 +124,7 @@ const VideoPlayer = ({ video, relatedVideos }) => {
     setPlaybackRate(speed);
     setShowSpeedMenu(false);
     addToast(t('toast.speed', { speed }), 'info');
-  }, [addToast]);
+  }, [addToast, t]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -171,6 +171,7 @@ const VideoPlayer = ({ video, relatedVideos }) => {
           e.preventDefault();
           togglePiP();
           break;
+        default: break;
       }
     };
     window.addEventListener('keydown', handleKey);

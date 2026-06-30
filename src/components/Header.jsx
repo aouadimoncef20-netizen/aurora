@@ -123,7 +123,6 @@ const Header = () => {
             onFocus={() => setFocused(true)}
             onBlur={() => setTimeout(() => setFocused(false), 200)}
             aria-label={t('accessibility.search_videos_channels')}
-            aria-expanded={focused && results.length > 0}
             aria-controls="search-results"
             autoComplete="off"
           />

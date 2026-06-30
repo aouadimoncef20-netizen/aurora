@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { supabase, isConfigured } from '../supabase/client';
-import { videos as mockVideos, shorts, trendingVideos } from '../data/videos';
+import { videos as mockVideos, trendingVideos } from '../data/videos';
 import { commentsData, defaultComments } from '../data/comments';
 import { getBlob, createObjectURLFromBlob } from '../utils/blobStorage';
 
@@ -64,7 +64,7 @@ export function SupabaseProvider({ children }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [demoMode, setDemoMode] = useState(!isConfigured);
+  const [demoMode] = useState(!isConfigured);
   const [, forceUpdate] = useState(0);
   const rerender = () => forceUpdate(n => n + 1);
 

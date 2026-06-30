@@ -24,19 +24,14 @@ const emptyActions = {
 
 const Library = ({ section }) => {
   const { t } = useTranslation();
-  const { watchHistory, likedVideos, savedVideos, playVideo } = useApp();
+  const { watchHistory, likedVideos, savedVideos } = useApp();
   const activeSection = section || 'history';
 
   const dataMap = { history: watchHistory, liked: likedVideos, saved: savedVideos };
   const items = dataMap[activeSection] || [];
 
   const handleTabClick = (tabKey) => {
-    // Navigate via router if available
     window.history.pushState({}, '', `/library/${tabKey}`);
-  };
-
-  const handleItemClick = (video) => {
-    playVideo(video);
   };
 
   return (

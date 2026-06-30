@@ -28,8 +28,8 @@ export function AppProvider({ children }) {
   const toggleSidebar = useCallback(() => setSidebarOpen((p) => !p), []);
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
 
-  // Page name helpers
-  const pageNames = {
+  // Page name helpers — kept for reference
+  /* const pageNames = {
     '': 'home', '/': 'home',
     'home': 'home', 'explore': 'explore',
     'library': 'library', 'profile': 'profile',
@@ -38,9 +38,7 @@ export function AppProvider({ children }) {
     'trending': 'trending', 'music': 'music',
     'gaming': 'gaming', 'news': 'news', 'sports': 'sports',
     'history': 'history', 'liked': 'liked', 'saved': 'saved',
-  };
-
-  // Navigation — uses react-router when available, falls back to state
+  }; */
   const navigate = useCallback((page) => {
     setCurrentPage(page);
     if (page !== 'channel') {

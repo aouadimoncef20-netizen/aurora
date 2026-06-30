@@ -32,7 +32,6 @@ const Upload = () => {
   const [progress, setProgress] = useState(0);
   const [uploadStage, setUploadStage] = useState(''); // '', 'video', 'thumbnail', 'metadata', 'done'
   const [error, setError] = useState('');
-  const [uploadedVideoId, setUploadedVideoId] = useState(null);
 
   // Drag state
   const [dragOver, setDragOver] = useState(false);
@@ -57,34 +56,32 @@ const Upload = () => {
   };
 
   // ---- File handling ----
+  const acceptVideoFile = useCallback((file) => {
+    setError('');
+    if (!ALLOWED_VIDEO_TYPES.includes(file.type)) {
+      setError(t('upload.invalid_video_type', 'Please select a valid video file (MP4, WebM, OGG, MOV, AVI).'));
+      return;
+    }
+    if (file.size > 500 * 1024 * 1024) {
+      setError(t('upload.video_too_large', 'Video file must be under 500 MB.'));
+      return;
+    }
+    setVideoFile(file);
+    if (videoPreview) URL.revokeObjectURL(videoPreview);
+    setVideoPreview(URL.createObjectURL(file));
+  }, [t, videoPreview]);
+
   const handleVideoDrop = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
     setDragOver(false);
     const file = e.dataTransfer?.files?.[0] || e.target?.files?.[0];
     if (file) acceptVideoFile(file);
-  }, []);
+  }, [acceptVideoFile]);
 
   const handleVideoSelect = (e) => {
     const file = e.target.files?.[0];
     if (file) acceptVideoFile(file);
-  };
-
-  const acceptVideoFile = (file) => {
-    setError('');
-    if (!ALLOWED_VIDEO_TYPES.includes(file.type)) {
-      setError(t('upload.invalid_video_type', 'Please select a valid video file (MP4, WebM, OGG, MOV, AVI).'));
-      return;
-    }
-    // 500 MB limit
-    if (file.size > 500 * 1024 * 1024) {
-      setError(t('upload.video_too_large', 'Video file must be under 500 MB.'));
-      return;
-    }
-    setVideoFile(file);
-    // Create preview
-    if (videoPreview) URL.revokeObjectURL(videoPreview);
-    setVideoPreview(URL.createObjectURL(file));
   };
 
   const handleThumbnailSelect = (e) => {
@@ -216,7 +213,6 @@ const Upload = () => {
 
     setProgress(100);
     setUploadStage('done');
-    setUploadedVideoId(inserted?.id);
 
     addToast(
       <span>
@@ -293,7 +289,6 @@ const Upload = () => {
     }
 
     addToast(t('upload.saved_locally', 'Upload saved locally'), 'success');
-    setUploadedVideoId(videoId);
   };
 
   const handleCancel = () => {
@@ -310,7 +305,6 @@ const Upload = () => {
     setProgress(0);
     setError('');
     setUploadStage('');
-    setUploadedVideoId(null);
     if (videoInputRef.current) videoInputRef.current.value = '';
     if (thumbnailInputRef.current) thumbnailInputRef.current.value = '';
   };

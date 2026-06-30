@@ -1,9 +1,7 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import './Legal.css';
 
 const DMCA = () => {
-  const { t } = useTranslation();
 
   return (
     <div className="page legal-page" role="region" aria-label="DMCA Notice">

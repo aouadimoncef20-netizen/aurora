@@ -4,7 +4,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { AppProvider } from '../../context/AppContext';
 import BottomNav from '../../components/BottomNav';
 
-// Mock i18n
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key) => {
@@ -18,13 +17,6 @@ jest.mock('react-i18next', () => ({
       return map[key] || key;
     },
   }),
-}));
-
-// Mock react-router-dom's Link to work in tests
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  Link: ({ children, to, ...props }) => <a href={to} {...props}>{children}</a>,
-  NavLink: ({ children, to, ...props }) => <a href={to} {...props}>{children}</a>,
 }));
 
 const renderWithProviders = (ui) => render(
